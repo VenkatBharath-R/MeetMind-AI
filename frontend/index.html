@@ -1,0 +1,388 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>MEET MIND AI | Meeting Intelligence</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <a class="brand" href="#top">
+      <span class="brand-icon">✳</span>
+      <span>MEET MIND <b>AI</b></span>
+    </a>
+
+    <p class="side-label">WORKSPACE</p>
+
+    
+
+    <button class="nav" data-scroll="chatPanel">
+      ✳ &nbsp; Ask your meeting
+    </button>
+
+    <div class="side-status">
+      <i></i>
+      <div>
+        <b>AI workspace</b>
+        <small>Ready when you are</small>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main dashboard -->
+  <main id="top">
+
+    <header class="topbar">
+      <span>Workspace <em>/</em> <b id="crumb">New meeting</b></span>
+
+      <span class="api-state">
+        <i id="apiDot"></i>
+        <span id="apiText">Checking backend...</span>
+      </span>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <p class="eyebrow">✦ &nbsp; YOUR MEETINGS, MADE INTELLIGENT</p>
+
+        <h1>
+          Every conversation<br>
+          <span>has a next step.</span>
+        </h1>
+
+        <p class="hero-desc">
+          Turn recordings into clear notes, decisions, and actions.
+          Spend less time replaying and more time moving forward.
+        </p>
+      </div>
+
+      <div class="orb" aria-hidden="true">
+        <div class="ring ring1"></div>
+        <div class="ring ring2"></div>
+        <div class="orb-core">✳</div>
+        <i class="dot d1"></i>
+        <i class="dot d2"></i>
+        <i class="dot d3"></i>
+      </div>
+    </section>
+
+    <!-- Video input -->
+    <section class="panel source-panel">
+
+      <div class="panel-heading">
+        <div>
+          <p class="kicker">GET STARTED</p>
+          <h2>Bring a meeting into focus</h2>
+        </div>
+
+        <span class="private">● Private workspace</span>
+      </div>
+
+      <!-- Source tabs -->
+      <div class="tabs">
+        <button class="tab selected" data-tab="youtube">
+          ▶ &nbsp; YouTube link
+        </button>
+
+        <button class="tab" data-tab="upload">
+          ↥ &nbsp; Upload a file
+        </button>
+      </div>
+
+      <!-- YouTube workflow -->
+      <div id="youtubePane">
+
+        <label for="youtubeUrl">YouTube video URL</label>
+
+        <div class="url-row">
+          <div class="url-input">
+            <span>↗</span>
+
+            <input
+              id="youtubeUrl"
+              type="url"
+              placeholder="https://www.youtube.com/watch?v=..."
+              autocomplete="url"
+            >
+          </div>
+
+          <button id="processUrl" class="primary">
+            ✦ &nbsp; Continue
+          </button>
+        </div>
+
+        <!-- NEW: Language selector and workflow selector -->
+        <div class="options-row">
+
+          <div class="form-group">
+            <label for="languageSelect">Video language</label>
+
+            <select id="languageSelect">
+              <option value="english">English</option>
+              <option value="hindi">Hindi </option>
+              <option value="telugu">Telugu</option>
+            </select>
+
+            <small class="field-help">
+              Select the language spoken in your video.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="workflowSelect">What would you like to do?</label>
+
+            <select id="workflowSelect">
+              <option value="chat">Analyze and chat</option>
+              <option value="download">Download audio only</option>
+              <option value="both">Download audio and analyze</option>
+            </select>
+
+            <small class="field-help">
+              Choose how MEET MIND AI should process the video.
+            </small>
+          </div>
+
+        </div>
+
+        <p class="help">
+          English uses Whisper. Hindi and Telugu use Sarvam AI.
+          Your workflow selection determines whether audio is downloaded,
+          the meeting is analyzed, or both operations are performed.
+        </p>
+
+      </div>
+
+      <!-- Local file upload -->
+      <div id="uploadPane" class="hide">
+
+        <input
+          id="fileInput"
+          type="file"
+          accept="video/*,audio/*,.mp4,.mov,.mkv,.webm,.mp3,.wav,.m4a,.aac"
+          hidden
+        >
+
+        <button class="dropzone" id="chooseFile">
+          <span class="upload-symbol">↥</span>
+          <b>Choose a video or audio file</b>
+          <span>Click to browse files on your own device</span>
+          <small>MP4, MOV, MKV, WEBM, MP3, WAV, M4A</small>
+        </button>
+
+        <div id="selectedFile" class="selected-file hide">
+          <span>▤</span>
+          <b id="fileName"></b>
+          <button id="removeFile" class="link-button">Remove</button>
+        </div>
+
+        <!-- Language selection for uploaded files -->
+        <div class="options-row">
+          <div class="form-group">
+            <label for="uploadLanguageSelect">Video language</label>
+
+            <select id="uploadLanguageSelect">
+              <option value="english">English · Whisper</option>
+              <option value="hindi">Hindi · Sarvam AI</option>
+              <option value="telugu">Telugu · Sarvam AI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="upload-actions">
+          <button id="uploadProcess" class="primary" disabled>
+            ✦ &nbsp; Upload &amp; analyze
+          </button>
+        </div>
+
+        <p class="help">
+          Select the spoken language before uploading your recording.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- Processing status -->
+    <section id="busy" class="panel busy hide" aria-live="polite">
+      <div class="spinner"></div>
+
+      <div>
+        <b id="busyTitle">Preparing your meeting...</b>
+        <p id="busyMessage">This can take a few minutes.</p>
+      </div>
+    </section>
+
+    <!-- Error messages -->
+    <section id="error" class="error hide" role="alert">
+      <b>Something went wrong</b>
+      <p id="errorText"></p>
+      <button id="dismissError" aria-label="Dismiss error">×</button>
+    </section>
+
+    <!-- Meeting results -->
+    <section id="results" class="hide results">
+
+      <div class="results-heading">
+        <div>
+          <p class="kicker">MEETING INTELLIGENCE</p>
+          <h2 id="meetingTitle">Meeting insights</h2>
+        </div>
+
+        <button id="newMeeting" class="secondary">
+          ＋ New meeting
+        </button>
+      </div>
+
+      <!-- Metrics -->
+      <div class="metrics">
+
+        <article class="metric">
+          <span class="metric-icon violet">▤</span>
+          <small>TRANSCRIPT</small>
+          <b id="transcriptCount">Ready</b>
+          <span>Speech converted to text</span>
+        </article>
+
+        <article class="metric">
+          <span class="metric-icon blue">✧</span>
+          <small>SUMMARY</small>
+          <b>Key takeaways</b>
+          <span>Highlights at a glance</span>
+        </article>
+
+        <article class="metric">
+          <span class="metric-icon orange">✓</span>
+          <small>ACTION ITEMS</small>
+          <b id="actionCount">Next steps</b>
+          <span>Follow-ups to track</span>
+        </article>
+
+      </div>
+
+      <!-- Results grid -->
+      <div class="results-grid">
+
+        <!-- Summary and insights -->
+        <section class="panel content-panel">
+
+          <div class="panel-heading">
+            <div>
+              <p class="kicker">OVERVIEW</p>
+              <h3>Meeting notes</h3>
+            </div>
+
+            <button
+              id="copySummary"
+              class="icon-button"
+              title="Copy summary"
+            >⧉</button>
+          </div>
+
+          <div class="content-block">
+            <h4>✧ &nbsp; Summary</h4>
+            <div id="summaryContent" class="prose"></div>
+          </div>
+
+          <div class="content-block">
+            <h4 class="green">✓ &nbsp; Action items</h4>
+            <div id="actionsContent" class="prose"></div>
+          </div>
+
+          <div class="content-block">
+            <h4 class="orange">◆ &nbsp; Key decisions</h4>
+            <div id="decisionsContent" class="prose"></div>
+          </div>
+
+          <div class="content-block">
+            <h4 class="pink">? &nbsp; Open questions</h4>
+            <div id="questionsContent" class="prose"></div>
+          </div>
+
+        </section>
+
+        <!-- Transcript and chat -->
+        <div class="right-column">
+
+          <section class="panel content-panel">
+
+            <div class="panel-heading">
+              <div>
+                <p class="kicker">FULL RECORD</p>
+                <h3>Transcript</h3>
+              </div>
+
+              <button
+                id="copyTranscript"
+                class="icon-button"
+                title="Copy transcript"
+              >⧉</button>
+            </div>
+
+            <div id="transcriptContent" class="transcript"></div>
+
+          </section>
+
+          <!-- Meeting chat -->
+          <section class="panel content-panel" id="chatPanel">
+
+            <div class="panel-heading">
+              <div>
+                <p class="kicker">MEETING COPILOT</p>
+                <h3>Ask your meeting</h3>
+              </div>
+
+              <span class="ai-tag">AI POWERED</span>
+            </div>
+
+            <div id="chatMessages" class="chat-messages">
+              <div class="assistant-msg">
+                <span class="avatar">✳</span>
+                <p>
+                  Your meeting assistant is ready. Ask about a decision,
+                  deadline, or anything discussed.
+                </p>
+              </div>
+            </div>
+
+            <form id="chatForm" class="chat-form">
+              <input
+                id="question"
+                placeholder="Ask a question about this meeting..."
+                autocomplete="off"
+              >
+
+              <button type="submit" aria-label="Send question">↑</button>
+            </form>
+
+            <p class="chat-hint">
+              Answers are based on your processed meeting.
+            </p>
+
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <b>MEET MIND AI</b>
+      <span>Turn conversations into momentum ✦</span>
+    </footer>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

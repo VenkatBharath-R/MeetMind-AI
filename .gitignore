@@ -1,0 +1,27 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Generated audio and local vector database
+audio_downloads/
+downloads/
+vector_db/
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.webm
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
